@@ -14,9 +14,11 @@ https://aichat.uva.nl/share-square/Ts8cWzw3oTTQoYom8PmBPL1FITkZip8anllI
 
 ### About
 
-Stel vragen over je studie aan de UvA en krijg antwoord uit student.uva.nl, in de versie voor jouw opleiding. Veel informatie (tentamens, herkansingen, cum laude, exchange, stage) verschilt per opleiding. Deze extensie vraagt daarom eerst welke opleiding je doet, zoekt de pagina's voor die opleiding op en eindigt met de link naar de officiële pagina op student.uva.nl.
+Stel vragen over je studie aan de UvA en krijg antwoord uit student.uva.nl, in de versie voor jouw opleiding. Veel informatie (tentamens, herkansingen, cum laude, exchange, stage) verschilt per opleiding. Deze extensie gebruikt daarom je opleiding: uit je geheugen in AI Chat, of hij vraagt ernaar. Daarna zoekt hij de pagina's voor die opleiding op en eindigt met de link naar de officiële pagina op student.uva.nl.
 
 Gebruik: kopieer de extensie, start een chat met de extensie aan en stel je vraag in het Nederlands, bijvoorbeeld "Hoe meld ik me af voor een tentamen?". Voor vragen in het Engels is er een Engelse versie: "Ask the UvA – study information per programme".
+
+Tip: zet je opleiding één keer in Settings > Personalization > Manage memory, bijvoorbeeld "Ik studeer de bachelor Psychologie". Dan hoef je hem niet in elke chat opnieuw te noemen.
 
 Liever direct beginnen, zonder te kopiëren? Open de kant-en-klare assistent "Vraag aan de UvA", die in het Nederlands en Engels antwoordt: https://aichat.uva.nl/embed/persona/0l57LiyM9jSNDrXb6dr5mPVWuSPX7wfKynbJ
 
@@ -34,9 +36,11 @@ https://aichat.uva.nl/share-square/lVu5PIoCwGPNfVpPDwZpABkOv1K9Xwrsc8EP
 
 ### About
 
-Ask questions about your UvA studies and get answers from student.uva.nl, in the version for your own programme. Much of the information (exams, resits, cum laude, exchange, internships) differs per programme. So this extension first asks which programme you are in, looks up the pages for that programme and ends with the link to the official page on student.uva.nl.
+Ask questions about your UvA studies and get answers from student.uva.nl, in the version for your own programme. Much of the information (exams, resits, cum laude, exchange, internships) differs per programme. So this extension uses your programme: from your memory in AI Chat, or it asks you. It then looks up the pages for that programme and ends with the link to the official page on student.uva.nl.
 
 How to use: copy the extension, start a chat with the extension switched on and ask your question in English, for example "How do I deregister for an exam?". For questions in Dutch, use the Dutch version: "Vraag aan de UvA – studie-informatie per opleiding".
+
+Tip: add your programme once in Settings > Personalization > Manage memory, for example "I study the bachelor Psychology". Then you do not have to name it in every chat.
 
 Rather start right away, without copying? Open the ready-made assistant "Vraag aan de UvA", which answers in Dutch and English: https://aichat.uva.nl/embed/persona/0l57LiyM9jSNDrXb6dr5mPVWuSPX7wfKynbJ
 

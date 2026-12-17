@@ -29,7 +29,7 @@ Elk blok in de paginadata heeft een lijst `studies`. Een student van opleiding X
 
 ## UvA AI Chat
 
-`aichat/` bevat de configuratie van de persona "Vraag aan de UvA" en de extensies "student.uva.nl voor agents (Nederlands)" en "student.uva.nl for agents (English)" in UvA AI Chat (aichat.uva.nl), met hun listings op ShareSquare. De extensies lezen de gepubliceerde site op GitHub Pages; de persona gebruikt ze allebei en vraagt eerst de opleiding van de student.
+`aichat/` bevat de configuratie van de persona "Vraag aan de UvA" en de extensies "student.uva.nl voor agents (Nederlands)" en "student.uva.nl for agents (English)" in UvA AI Chat (aichat.uva.nl), met hun listings op ShareSquare. De extensies lezen de gepubliceerde site op GitHub Pages; de persona gebruikt ze allebei en neemt de opleiding van de student uit het geheugen van AI Chat, of vraagt ernaar.
 
 ## Meting
 
