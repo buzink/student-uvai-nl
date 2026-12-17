@@ -4,7 +4,7 @@ The two extensions are listed separately on ShareSquare in UvA AI Chat, one per 
 
 ## Dutch: `student.uva.nl voor agents (Nederlands)` (see `extension.nl.json`)
 
-https://aichat.uva.nl/share-square/Ts8cWzw3oTTQoYom8PmBPL1FITkZip8anllI
+https://aichat.uva.nl/share-square/eJ2WcCKo0GwwBbxdlxwUjz5idY5TkTl1IgaK
 
 - Type: Extension
 - Title: Vraag aan de UvA – studie-informatie per opleiding
@@ -26,7 +26,7 @@ Experimenteel: de extensie leest een kopie van student.uva.nl die speciaal voor 
 
 ## English: `student.uva.nl for agents (English)` (see `extension.en.json`)
 
-https://aichat.uva.nl/share-square/lVu5PIoCwGPNfVpPDwZpABkOv1K9Xwrsc8EP
+https://aichat.uva.nl/share-square/4Gj8MCTd5EcJs5ycuXn27uxHCiw4e1vof2BI
 
 - Type: Extension
 - Title: Ask the UvA – study information per programme
