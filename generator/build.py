@@ -622,17 +622,18 @@ Experimental version, built on {self.date}. If in doubt, {SOURCE} is leading.
         note_nl = note.format(q='Ben je student?', t='Deze site is bedoeld voor AI-assistenten. De officiële informatie vind je op', href=f'{SOURCE}/')
         note_en = note.format(q='Are you a student?', t='This site is meant for AI assistants. You can find the official information on', href=f'{SOURCE}/en')
         # Only link targets end in .md; the sentence "bestaat als .md en als .html" must stay as it is.
-        as_html = lambda md: simple_md_html(re.sub(r'(?<=\S)\.md\b', '.html', md))
+        # On the HTML page each language block gets its own title instead of the shared bilingual one;
+        # llms.txt keeps a single H1 as its format requires.
+        as_html = lambda md: simple_md_html(re.sub(r'(?<=\S)\.md\b', '.html', md).replace('### ', '## ').split('\n', 1)[1].strip())
         idx = (f'<!doctype html>\n<html lang="nl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                f'<title>student.uva.nl voor AI-agents / for AI agents</title>\n'
                f'<meta name="description" content="Informatie van student.uva.nl per opleiding, voor AI-agents. Officiële informatie: student.uva.nl. / '
                f'Information from student.uva.nl per programme, for AI agents. Official information: student.uva.nl.">\n'
                f'<link rel="alternate" type="text/markdown" href="{e(self.base)}/llms.txt">\n</head>\n'
                f'<body style="font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#fff;color:#222">\n'
-               f'<h1>student.uva.nl voor AI-agents / for AI agents</h1>\n'
-               f'<section lang="nl">\n{note_nl}{as_html(nl)}\n</section>\n'
+               f'<section lang="nl">\n<h1>student.uva.nl voor AI-agents</h1>\n{note_nl}{as_html(nl)}\n</section>\n'
                f'<hr style="margin:2.5rem 0">\n'
-               f'<section lang="en">\n{note_en}{as_html(en)}\n</section>\n</body>\n</html>\n')
+               f'<section lang="en">\n<h1>student.uva.nl for AI agents</h1>\n{note_en}{as_html(en)}\n</section>\n</body>\n</html>\n')
         open(os.path.join(self.out, 'index.html'), 'w').write(idx)
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
             f'<url><loc>{html.escape(x)}</loc></url>\n' for x in self.html_urls) + '</urlset>\n'
