@@ -1,7 +1,7 @@
 {
   "name": "student.uva.nl voor agents",
   "short_description": "Reads the information pages of student.uva.nl in the version for one study programme.",
-  "detail_description": "Reads an agent-friendly copy of student.uva.nl (Markdown). Much information differs per study programme. Steps: 1) find the programme's codename with list_programmes_nl / list_programmes_en; 2) read the programme's table of contents with get_programme_contents_nl / _en; 3) read the relevant page with get_page_version_nl / _en (link ../../informatie/<slug>/<version>.md) or get_general_page_nl / _en (link ../../informatie/<slug>.md). Every page names its official source on student.uva.nl; refer students to that URL.",
+  "detail_description": "Answers questions from UvA students with the information from student.uva.nl, in the version for the student's own study programme. Rules: 1) If you do not know the student's programme, ask for it first and answer nothing else yet. 2) Find the codename with list_programmes_nl (Dutch) or list_programmes_en (English). If several programmes match (bachelor/master/premaster, Dutch/English track), ask which one; never guess. 3) Read the programme's table of contents with get_programme_contents_nl/_en and pick the fitting page(s). 4) Read them: a link ../../informatie/<slug>/<version>.md (or ../../information/...) with get_page_version_nl/_en, a link ../../informatie/<slug>.md with get_general_page_nl/_en. 5) Answer briefly, only from these pages, in the student's language. Do not use internet search or general knowledge for this. 6) Always end with the official source: the student.uva.nl URL named at the top of the page. Never link to buzink.github.io. If the pages do not answer the question, say so and refer to the official page or the study adviser.",
   "base_url": "https://buzink.github.io/student-uvai-nl",
   "functions": [
     {
@@ -10,7 +10,10 @@
       "definition": {
         "name": "list_programmes_nl",
         "description": "Dutch list of all study programmes at the UvA, with Dutch names. Each line links to <codename>/alle-paginas.md; the codename is the folder name in that link. Use it to find the codename of the student's programme.",
-        "parameters": { "type": "object", "properties": {} }
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
       }
     },
     {
@@ -19,7 +22,10 @@
       "definition": {
         "name": "list_programmes_en",
         "description": "English list of all study programmes at the UvA, with English names. Each line links to <codename>/all-pages.md; the codename is the folder name in that link. Codenames are the same in Dutch and English.",
-        "parameters": { "type": "object", "properties": {} }
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
       }
     },
     {
@@ -34,12 +40,19 @@
             "query": {
               "type": "object",
               "properties": {
-                "codename": { "type": "string", "description": "Programme codename from list_programmes_nl, e.g. psychologie_bachelor" }
+                "codename": {
+                  "type": "string",
+                  "description": "Programme codename from list_programmes_nl, e.g. psychologie_bachelor"
+                }
               },
-              "required": ["codename"]
+              "required": [
+                "codename"
+              ]
             }
           },
-          "required": ["query"]
+          "required": [
+            "query"
+          ]
         }
       }
     },
@@ -55,12 +68,19 @@
             "query": {
               "type": "object",
               "properties": {
-                "codename": { "type": "string", "description": "Programme codename from list_programmes_en, e.g. psychology_bachelor" }
+                "codename": {
+                  "type": "string",
+                  "description": "Programme codename from list_programmes_en, e.g. psychology_bachelor"
+                }
               },
-              "required": ["codename"]
+              "required": [
+                "codename"
+              ]
             }
           },
-          "required": ["query"]
+          "required": [
+            "query"
+          ]
         }
       }
     },
@@ -76,13 +96,24 @@
             "query": {
               "type": "object",
               "properties": {
-                "slug": { "type": "string", "description": "Page slug, e.g. cum-laude" },
-                "version": { "type": "string", "description": "Version name from the link, e.g. fmg_psychologie_bachelors" }
+                "slug": {
+                  "type": "string",
+                  "description": "Page slug, e.g. cum-laude"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Version name from the link, e.g. fmg_psychologie_bachelors"
+                }
               },
-              "required": ["slug", "version"]
+              "required": [
+                "slug",
+                "version"
+              ]
             }
           },
-          "required": ["query"]
+          "required": [
+            "query"
+          ]
         }
       }
     },
@@ -98,13 +129,24 @@
             "query": {
               "type": "object",
               "properties": {
-                "slug": { "type": "string", "description": "Page slug, e.g. cum-laude" },
-                "version": { "type": "string", "description": "Version name from the link, e.g. fmg_psychologie_bachelors" }
+                "slug": {
+                  "type": "string",
+                  "description": "Page slug, e.g. cum-laude"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Version name from the link, e.g. fmg_psychologie_bachelors"
+                }
               },
-              "required": ["slug", "version"]
+              "required": [
+                "slug",
+                "version"
+              ]
             }
           },
-          "required": ["query"]
+          "required": [
+            "query"
+          ]
         }
       }
     },
@@ -120,12 +162,19 @@
             "query": {
               "type": "object",
               "properties": {
-                "slug": { "type": "string", "description": "Page slug, e.g. studieresultaten-bekijken" }
+                "slug": {
+                  "type": "string",
+                  "description": "Page slug, e.g. studieresultaten-bekijken"
+                }
               },
-              "required": ["slug"]
+              "required": [
+                "slug"
+              ]
             }
           },
-          "required": ["query"]
+          "required": [
+            "query"
+          ]
         }
       }
     },
@@ -141,12 +190,19 @@
             "query": {
               "type": "object",
               "properties": {
-                "slug": { "type": "string", "description": "Page slug, e.g. viewing-study-results" }
+                "slug": {
+                  "type": "string",
+                  "description": "Page slug, e.g. viewing-study-results"
+                }
               },
-              "required": ["slug"]
+              "required": [
+                "slug"
+              ]
             }
           },
-          "required": ["query"]
+          "required": [
+            "query"
+          ]
         }
       }
     }
