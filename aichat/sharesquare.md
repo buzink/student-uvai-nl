@@ -14,6 +14,8 @@ Stel vragen over je studie aan de UvA en krijg antwoord uit student.uva.nl, in d
 
 Gebruik: kopieer de extensie, start een chat met de extensie aan en stel je vraag, bijvoorbeeld "Hoe meld ik me af voor een tentamen?". Werkt in het Nederlands en Engels.
 
+Liever direct beginnen, zonder te kopiëren? Open de kant-en-klare assistent "Vraag aan de UvA": https://aichat.uva.nl/embed/persona/0l57LiyM9jSNDrXb6dr5mPVWuSPX7wfKynbJ
+
 Ask questions about your UvA studies and get answers from student.uva.nl for your own programme, with a link to the official page.
 
 Experimenteel: de extensie leest een kopie van student.uva.nl die speciaal voor AI is gemaakt. Bij twijfel geldt student.uva.nl.

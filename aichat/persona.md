@@ -2,6 +2,12 @@
 
 Settings for the persona in UvA AI Chat (aichat.uva.nl). Extension: see `extension.json`.
 
+## Sharing
+
+Embed Persona with "Open for the whole organization" on: anyone at the UvA with the link can use the persona (with its extension), without it appearing in their persona list.
+
+https://aichat.uva.nl/embed/persona/0l57LiyM9jSNDrXb6dr5mPVWuSPX7wfKynbJ
+
 ## Name
 
 Vraag aan de UvA
