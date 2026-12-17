@@ -27,6 +27,10 @@ Alleen de standaardbibliotheek van Python 3; geen pakketten nodig.
 
 Elk blok in de paginadata heeft een lijst `studies`. Een student van opleiding X ziet de blokken waarin X of `alle_opleidingen` staat (ook genest in harmonica-items en stappen van het stappenplan). Opleidingen die precies dezelfde content zien, delen één bestand.
 
+## UvA AI Chat
+
+`aichat/` bevat de configuratie van de persona "Vraag aan de UvA" en de extensie "student.uva.nl voor agents" in UvA AI Chat (aichat.uva.nl). De extensie leest de gepubliceerde site op GitHub Pages; de persona vraagt eerst de opleiding van de student.
+
 ## Meting
 
 `meting/` bevat het meetscript en de resultaten per pagina.
