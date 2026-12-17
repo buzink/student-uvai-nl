@@ -1,17 +1,16 @@
 # ShareSquare listings
 
-The two extensions are listed separately on ShareSquare in UvA AI Chat, one per language. A listing stores a snapshot of the extension at the moment it was added: editing a listing changes only its text, title and tags, not the extension that "Copy to extensions" gives.
+The two extensions are listed separately on ShareSquare in UvA AI Chat, one per language. A listing stores a snapshot of the extension at the moment it was added: editing a listing changes only its text, title and tags, not the extension that "Copy to extensions" gives. After changing an extension, add a new listing and delete the old one (its link changes).
 
 ## Dutch: `student.uva.nl voor agents (Nederlands)` (see `extension.nl.json`)
 
-https://aichat.uva.nl/share-square/0xlGVPWu1dhPa916QNHesSYj7iMFTQfPqE6l
+https://aichat.uva.nl/share-square/Ts8cWzw3oTTQoYom8PmBPL1FITkZip8anllI
 
 - Type: Extension
 - Title: Vraag aan de UvA – studie-informatie per opleiding
 - Language: Dutch
 - Role: Employee
 - Tags: Opleiding, Student, Studie (tags may only contain letters, max. 32)
-- Note: this listing was added before the extension was split, so its snapshot is still the bilingual extension with all eight functions.
 
 ### About
 
