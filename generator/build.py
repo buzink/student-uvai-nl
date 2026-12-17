@@ -578,45 +578,61 @@ class Site:
 
     def write_root(self, summary):
         u = lambda p: self.url(p, 'md')
-        txt = f"""# student.uva.nl voor AI-agents / for AI agents
+        # One complete Dutch block, then one complete English block, so each language reads on its own.
+        nl = f"""## Nederlands
 
 > Informatie voor studenten van de Universiteit van Amsterdam (UvA), van student.uva.nl, als Markdown en simpele HTML.
 > Veel informatie verschilt per opleiding. Kies daarom eerst de opleiding van de student en volg de links vanaf de inhoudsopgave van die opleiding.
-> Information for students of the University of Amsterdam. Much of it differs per programme: choose the student's programme first.
 
 Experimentele versie, gemaakt op {self.date}. Bij twijfel geldt {SOURCE}.
 
-## Bronnen / Sources
+### Bron
 
 - Deze site is een kopie van student.uva.nl voor AI-agents. Elke pagina noemt bovenaan de officiële bron op student.uva.nl ("Officiële bron"); verwijs studenten naar die URL, niet naar deze kopie. Verschilt de pagina per opleiding, dan kiest de student op student.uva.nl zijn of haar opleiding.
-- This site is a copy of student.uva.nl for AI agents. Every page states its official source on student.uva.nl at the top ("Official source"); refer students to that URL, not to this copy. If the page differs per programme, the student selects their programme on student.uva.nl.
 
-## Nederlands
+### Ingangen
 
 - [Opleidingen]({u('nl/opleidingen/index')}): kies een opleiding; je komt op een inhoudsopgave met alle pagina's voor die opleiding (met de belangrijkste kopjes), die direct naar de juiste versie van elke pagina linkt. Rechtstreeks: {self.base}/nl/opleidingen/<codename>/alle-paginas.md.
 - [Onderwerpen]({u('nl/index')}): de algemene versies per onderwerp.
 - Elke pagina bestaat als .md en als .html. Algemene versie: {self.base}/nl/informatie/<slug>.md, met onderaan de links naar de versies per opleiding.
+"""
+        en = f"""## English
 
-## English
+> Information for students of the University of Amsterdam (UvA), from student.uva.nl, as Markdown and simple HTML.
+> Much of it differs per programme. So choose the student's programme first and follow the links from that programme's table of contents.
+
+Experimental version, built on {self.date}. If in doubt, {SOURCE} is leading.
+
+### Source
+
+- This site is a copy of student.uva.nl for AI agents. Every page states its official source on student.uva.nl at the top ("Official source"); refer students to that URL, not to this copy. If the page differs per programme, the student selects their programme on student.uva.nl.
+
+### Entry points
 
 - [Programmes]({u('en/programmes/index')}): choose a programme; you get a table of contents with all pages for that programme (with their main headings), linking straight to the right version of every page. Directly: {self.base}/en/programmes/<codename>/all-pages.md.
 - [Topics]({u('en/index')}): the general versions by topic.
 - Every page exists as .md and .html. General version: {self.base}/en/information/<slug>.md, with links to the versions per programme at the end.
 """
+        txt = f"# student.uva.nl voor AI-agents / for AI agents\n\n{nl}\n{en}"
         open(os.path.join(self.out, 'llms.txt'), 'w').write(txt)
         open(os.path.join(self.out, 'index.md'), 'w').write(txt)
         # Home page: chatbots given the site's main URL start here (they follow links from HTML, not from
-        # llms.txt), so it carries the same guidance, plus a line for students who land here by accident.
-        students = (f'<p style="background:#fdf1f4;border-left:4px solid #bc0031;padding:.75rem 1rem">'
-                    f'<strong>Ben je student?</strong> Deze site is bedoeld voor AI-assistenten. De officiële informatie vind je op '
-                    f'<a href="{SOURCE}/">student.uva.nl</a>.<br><strong>Are you a student?</strong> This site is meant for AI assistants. '
-                    f'You can find the official information on <a href="{SOURCE}/en">student.uva.nl</a>.</p>\n')
+        # llms.txt), so it carries the same guidance, plus a note for students who land here by accident.
+        note = '<p style="background:#fdf1f4;border-left:4px solid #bc0031;padding:.75rem 1rem"><strong>{q}</strong> {t} <a href="{href}">student.uva.nl</a>.</p>\n'
+        note_nl = note.format(q='Ben je student?', t='Deze site is bedoeld voor AI-assistenten. De officiële informatie vind je op', href=f'{SOURCE}/')
+        note_en = note.format(q='Are you a student?', t='This site is meant for AI assistants. You can find the official information on', href=f'{SOURCE}/en')
+        # Only link targets end in .md; the sentence "bestaat als .md en als .html" must stay as it is.
+        as_html = lambda md: simple_md_html(re.sub(r'(?<=\S)\.md\b', '.html', md))
         idx = (f'<!doctype html>\n<html lang="nl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-               f'<title>student.uva.nl voor AI-agents</title>\n'
-               f'<meta name="description" content="Informatie van student.uva.nl per opleiding, voor AI-agents. Officiële informatie: student.uva.nl.">\n'
+               f'<title>student.uva.nl voor AI-agents / for AI agents</title>\n'
+               f'<meta name="description" content="Informatie van student.uva.nl per opleiding, voor AI-agents. Officiële informatie: student.uva.nl. / '
+               f'Information from student.uva.nl per programme, for AI agents. Official information: student.uva.nl.">\n'
                f'<link rel="alternate" type="text/markdown" href="{e(self.base)}/llms.txt">\n</head>\n'
                f'<body style="font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#fff;color:#222">\n'
-               f'{students}{simple_md_html(txt.replace(".md", ".html"))}\n</body>\n</html>\n')
+               f'<h1>student.uva.nl voor AI-agents / for AI agents</h1>\n'
+               f'<section lang="nl">\n{note_nl}{as_html(nl)}\n</section>\n'
+               f'<hr style="margin:2.5rem 0">\n'
+               f'<section lang="en">\n{note_en}{as_html(en)}\n</section>\n</body>\n</html>\n')
         open(os.path.join(self.out, 'index.html'), 'w').write(idx)
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
             f'<url><loc>{html.escape(x)}</loc></url>\n' for x in self.html_urls) + '</urlset>\n'
