@@ -1,0 +1,109 @@
+{
+  "name": "student.uva.nl voor agents (Nederlands)",
+  "short_description": "Leest de informatiepagina's van student.uva.nl in de versie voor één opleiding, in het Nederlands.",
+  "detail_description": "Beantwoordt vragen van UvA-studenten met de informatie van student.uva.nl, in de versie voor de opleiding van de student. Regels: 1) Weet je de opleiding van de student niet, vraag die dan eerst en beantwoord nog niets anders. 2) Zoek de codename met list_programmes_nl. Passen er meerdere opleidingen (bachelor/master/premaster, Nederlandse/Engelse variant), vraag dan welke; gok nooit. 3) Lees de inhoudsopgave van de opleiding met get_programme_contents_nl en kies de passende pagina('s). 4) Lees die: een link ../../informatie/<slug>/<versie>.md met get_page_version_nl, een link ../../informatie/<slug>.md met get_general_page_nl. 5) Antwoord kort, in het Nederlands, alleen op basis van deze pagina's. Gebruik hiervoor geen internetzoekfunctie of algemene kennis. 6) Eindig altijd met de officiële bron: de URL op student.uva.nl die bovenaan de pagina staat. Link nooit naar buzink.github.io. Geven de pagina's geen antwoord, zeg dat dan en verwijs naar de officiële pagina of de studieadviseur. Stelt de student de vraag in het Engels, gebruik dan de Engelse versie van deze extensie.",
+  "base_url": "https://buzink.github.io/student-uvai-nl",
+  "functions": [
+    {
+      "method": "GET",
+      "url": "https://buzink.github.io/student-uvai-nl/nl/opleidingen/index.md",
+      "definition": {
+        "name": "list_programmes_nl",
+        "description": "Dutch list of all study programmes at the UvA, with Dutch names. Each line links to <codename>/alle-paginas.md; the codename is the folder name in that link. Use it to find the codename of the student's programme.",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://buzink.github.io/student-uvai-nl/nl/opleidingen/{codename}/alle-paginas.md",
+      "definition": {
+        "name": "get_programme_contents_nl",
+        "description": "Dutch table of contents for one study programme: every information page per topic, with its main headings, linking to the version of each page that applies to this programme.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "object",
+              "properties": {
+                "codename": {
+                  "type": "string",
+                  "description": "Programme codename from list_programmes_nl, e.g. psychologie_bachelor"
+                }
+              },
+              "required": [
+                "codename"
+              ]
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://buzink.github.io/student-uvai-nl/nl/informatie/{slug}/{version}.md",
+      "definition": {
+        "name": "get_page_version_nl",
+        "description": "Dutch information page in the version for a group of programmes. Use it for a link of the form ../../informatie/<slug>/<version>.md in the programme's table of contents.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "description": "Page slug, e.g. cum-laude"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Version name from the link, e.g. fmg_psychologie_bachelors"
+                }
+              },
+              "required": [
+                "slug",
+                "version"
+              ]
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://buzink.github.io/student-uvai-nl/nl/informatie/{slug}.md",
+      "definition": {
+        "name": "get_general_page_nl",
+        "description": "Dutch information page that is the same for all programmes. Use it for a link of the form ../../informatie/<slug>.md in the programme's table of contents.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "description": "Page slug, e.g. studieresultaten-bekijken"
+                }
+              },
+              "required": [
+                "slug"
+              ]
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  ]
+}

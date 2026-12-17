@@ -1,6 +1,6 @@
 # Persona: Vraag aan de UvA
 
-Settings for the persona in UvA AI Chat (aichat.uva.nl). Extension: see `extension.json`.
+Settings for the persona in UvA AI Chat (aichat.uva.nl). Extensions: both `extension.nl.json` (Dutch functions) and `extension.en.json` (English functions) are switched on, so the persona can answer in either language.
 
 ## Sharing
 
